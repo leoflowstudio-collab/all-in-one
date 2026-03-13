@@ -1,0 +1,110 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --card: #141b30;
+  --text: #e7edff;
+  --muted: #9db0df;
+  --accent: #6ea8ff;
+  --ok: #8de5a3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top, #1a2550, var(--bg) 45%);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+header, footer {
+  text-align: center;
+  padding: 1.2rem 1rem;
+}
+
+header h1 { margin-bottom: 0.5rem; }
+header p { margin: 0; color: var(--muted); }
+
+.grid {
+  width: min(1200px, 95vw);
+  margin: 0 auto 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: linear-gradient(180deg, #1a2445, var(--card));
+  border: 1px solid #2b3b72;
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 6px 24px #00000055;
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  color: var(--muted);
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 150px;
+}
+
+input, select, button {
+  padding: 0.55rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #38509f;
+  background: #101833;
+  color: var(--text);
+}
+
+button {
+  margin-top: 0.7rem;
+  cursor: pointer;
+  background: linear-gradient(180deg, #3e6eff, #2e58dd);
+  border: none;
+  font-weight: 600;
+}
+
+button:hover { filter: brightness(1.1); }
+
+.output {
+  margin-top: 0.8rem;
+  background: #0f1732;
+  border: 1px solid #2d437f;
+  border-radius: 10px;
+  padding: 0.75rem;
+  min-height: 56px;
+}
+
+.camera-layout {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+video, #preview {
+  width: 160px;
+  height: 120px;
+  border-radius: 8px;
+  border: 1px solid #3555a8;
+  background: #05060a;
+  object-fit: cover;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+small { color: var(--muted); }
+
+.highlight { color: var(--ok); font-weight: 600; }

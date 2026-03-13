@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All-in-One AI Life Suite</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>All-in-One AI Life Suite</h1>
+      <p>Fitness, nutrition, home maintenance, language learning, and freelancer finance in one dashboard.</p>
+    </header>
+
+    <main class="grid">
+      <section class="card" id="fitness-card">
+        <h2>AI Fitness + Nutrition Planner</h2>
+        <form id="fitness-form">
+          <div class="field-row">
+            <label>Age <input type="number" id="age" min="14" max="90" value="30" required /></label>
+            <label>Weight (kg) <input type="number" id="weight" min="35" max="250" value="72" required /></label>
+            <label>Height (cm) <input type="number" id="height" min="130" max="230" value="175" required /></label>
+          </div>
+          <div class="field-row">
+            <label>Sex
+              <select id="sex">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </label>
+            <label>Goal
+              <select id="goal">
+                <option value="cut">Fat loss</option>
+                <option value="maintain">Maintain</option>
+                <option value="bulk">Muscle gain</option>
+              </select>
+            </label>
+            <label>Activity
+              <select id="activity">
+                <option value="1.2">Sedentary</option>
+                <option value="1.375">Lightly active</option>
+                <option value="1.55" selected>Moderately active</option>
+                <option value="1.725">Very active</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit">Generate Plan</button>
+        </form>
+        <div id="fitness-output" class="output"></div>
+      </section>
+
+      <section class="card" id="camera-card">
+        <h2>Nutrition from Camera</h2>
+        <p>Use your webcam to capture a meal and estimate nutrition with ingredient tags.</p>
+        <div class="camera-layout">
+          <video id="camera" autoplay playsinline></video>
+          <canvas id="snapshot" width="320" height="240" hidden></canvas>
+          <img id="preview" alt="Captured meal preview" />
+        </div>
+        <div class="controls">
+          <button id="start-camera">Start Camera</button>
+          <button id="capture">Capture Meal</button>
+        </div>
+        <label>Detected ingredients (comma separated)
+          <input id="ingredients" placeholder="e.g. chicken, rice, broccoli" />
+        </label>
+        <button id="analyze-meal">Analyze Nutrition</button>
+        <div id="meal-output" class="output"></div>
+      </section>
+
+      <section class="card" id="maintenance-card">
+        <h2>Predictive Home Maintenance</h2>
+        <form id="maintenance-form">
+          <label>System
+            <select id="system-name">
+              <option value="hvac">HVAC Filter</option>
+              <option value="water-heater">Water Heater</option>
+              <option value="roof">Roof</option>
+              <option value="smoke-detector">Smoke Detector Battery</option>
+            </select>
+          </label>
+          <label>Months since last service
+            <input id="months-since" type="number" min="0" max="240" value="6" />
+          </label>
+          <label>Usage intensity (1-10)
+            <input id="usage" type="number" min="1" max="10" value="6" />
+          </label>
+          <button type="submit">Predict Risk + Next Service</button>
+        </form>
+        <div id="maintenance-output" class="output"></div>
+      </section>
+
+      <section class="card" id="language-card">
+        <h2>Niche Language Learning Coach</h2>
+        <p>Specialized vocabulary for traveler, business, healthcare, and culinary contexts.</p>
+        <div class="field-row">
+          <label>Language
+            <select id="target-language">
+              <option>Spanish</option>
+              <option>French</option>
+              <option>Japanese</option>
+              <option>Arabic</option>
+            </select>
+          </label>
+          <label>Niche
+            <select id="niche">
+              <option value="travel">Travel</option>
+              <option value="business">Business</option>
+              <option value="healthcare">Healthcare</option>
+              <option value="culinary">Culinary</option>
+            </select>
+          </label>
+        </div>
+        <button id="generate-lesson">Generate Daily Micro-Lesson</button>
+        <div id="lesson-output" class="output"></div>
+      </section>
+
+      <section class="card" id="freelance-card">
+        <h2>AI Freelancer Finance + Pricing Dashboard</h2>
+        <form id="freelance-form">
+          <div class="field-row">
+            <label>Monthly expenses ($)
+              <input type="number" id="expenses" min="300" value="2500" />
+            </label>
+            <label>Target savings rate (%)
+              <input type="number" id="savings-rate" min="0" max="80" value="20" />
+            </label>
+            <label>Billable hours / month
+              <input type="number" id="billable-hours" min="20" max="240" value="90" />
+            </label>
+          </div>
+          <div class="field-row">
+            <label>Complexity multiplier
+              <input type="number" id="complexity" min="1" max="3" step="0.1" value="1.3" />
+            </label>
+            <label>Urgency multiplier
+              <input type="number" id="urgency" min="1" max="2" step="0.1" value="1.1" />
+            </label>
+            <label>Platform fee (%)
+              <input type="number" id="fee" min="0" max="40" value="10" />
+            </label>
+          </div>
+          <button type="submit">Generate Finance + Pricing Plan</button>
+        </form>
+        <div id="freelance-output" class="output"></div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Built as an all-in-one prototype with deterministic AI-like planning logic for transparent recommendations.</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
